@@ -1,6 +1,4 @@
-Actually, `sbpa-lint`**&#x20;is precisely the kind of project that could serve as a starting point for developing your research and innovation mindset.**
-
-Is it a revolutionary invention? Probably not in its current form. But that doesn't make it insignificant.
+starting point for developing your research and innovation mindset.**
 
 You're identifying a specific engineering problem:
 
