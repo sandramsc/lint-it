@@ -3,47 +3,46 @@
 ## Planned design
 
 ```text
-Exported project
-    -> Archive reader
-    -> SBPA-specific parser
-    -> List of dependencies
-    -> Terminal / JSON report
+Before export + After export
+       |
+Read supported files safely
+       |
+Identify process steps
+       |
+Compare their identities
+       |
+Print changes and limitations
 ```
 
-The archive reader lists files and reads selected entries without extracting them to disk. The parser recognises only structures observed in real exports. The report lists each identified declaration, its type and evidence (file and field location), plus anything that could not be inspected.
+Start with one Python script. Split into reader, parser, comparison and report modules only when necessary.
 
-Proposed modules, to be created as needed: cli.py, archive.py, parser.py, models.py and report.py. Start with one script; split it when the responsibilities become clear.
+The first version compares step additions and removals, not runtime behaviour. Use identifiers only after confirming that they remain stable across re-exports. If identity cannot be established, report the comparison as incomplete instead of guessing. Do not remove generated IDs or reorder lists just to reduce diff noise: they may represent connections or execution order.
 
-Do not delete generated IDs or reorder lists unless experiments show it is safe. IDs can connect workflow components and list order can affect execution.
+## Safe input handling
 
-## Security requirements
-
-- Treat exports as untrusted. Do not execute their contents or make network requests.
-- Limit input size, entry count, decompressed bytes, nesting and parsing depth. Use small initial limits and document them; the SAP import limit is not a safe decompression limit.
-- Reject ambiguous paths, duplicate names and unsupported entries. Report incomplete analysis separately from a complete scan with no findings.
-- Do not print raw credentials or complete payloads. Do not attempt to rebuild a secret scanner.
-- Use only controlled fixtures when testing malformed inputs.
+- Treat exports as untrusted. Never execute workflow contents or send them to a server.
+- Read selected entries without extracting archive paths to disk. Set limits on file size, entry count, decompressed bytes and nesting; enforce them during reads.
+- Reject ambiguous paths, duplicate names and unsupported formats. Do not confuse an incomplete result with no changes.
+- Do not print raw credentials or complete payloads. Limit and safely render names in terminal output.
+- Test malformed inputs and fake secrets using synthetic files only.
 
 ## Decisions
 
-| Decision | Reason |
+| Decision | Why |
 |---|---|
-| Python and a local CLI | Learn programming and file processing without adding servers or databases. |
-| Destination declarations first | One concrete task to verify before broadening the tool. |
-| Preserve unknowns | Offline analysis cannot establish live configuration or deployment safety. |
-| Defer comparison | Reliable extraction must come before meaningful comparison. |
+| Python and local CLI | Focus on programming, algorithms and testing rather than infrastructure. |
+| SBPA first, pending experiment | Connect the project with SAP learning; verify the exported structure before committing. |
+| Added/removed steps first | One understandable, testable comparison. |
+| No deployment or security verdict | File comparison cannot determine runtime behaviour or target configuration. |
 
-## Journal
+## Engineering journal
 
-Add an entry whenever an experiment, failure or design choice changes the project.
+Add short entries when you learn something from building. No daily filler required.
 
 ```text
 Date:
-Question or task:
+Question:
 What I tried:
-What I observed (with permitted evidence):
-What I learned:
-Decision / next step:
+What I observed:
+What I learned / next step:
 ```
-
-Future questions, only after the first version works: Can dependency changes be compared reliably? Can workflow steps and their relationships be extracted? Which checks could detect meaningful changes without executing the workflow?

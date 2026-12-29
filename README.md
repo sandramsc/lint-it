@@ -1,37 +1,36 @@
-# sbpa-lint
+# lint-it
 
-**Status: planning and feasibility testing. No working tool yet.**
+See what changed between two versions of an automation before deploying it.
 
-A planned Python command-line tool that reads exported SAP Build Process Automation (SBPA) projects locally and lists the connections a developer needs to review before deploying a project in another environment.
+**Status:** Planning and feasibility testing. No working tool yet.
 
-## Why build it?
+## The problem
 
-SAP developers can use Destinations to connect workflows to external systems. These connections may need different configuration in development, test and production environments. The goal is to find out whether an offline report can make that preparation easier.
+Low-code developers can export their workflows as files, but ordinary file comparison may mix actual workflow changes with generated metadata. Reviewing a change can then mean reading large files or opening both versions manually.
 
-SAP already offers tools for deployment and transport. This project will not replace them. Whether a separate inspector saves developers time is still to be tested.
+Developers have reported this problem in n8n and SAP Integration Suite. SAP Build Process Automation (SBPA) is the intended first platform, but demand for this exact tool and the readability of its exports still need to be tested.
 
 ## First version
 
-- Read one verified SBPA business process export format (.mtar).
-- Find supported Destination declarations and show where they occur.
-- Print a short report for the developer, with JSON output for later automation.
-- Clearly identify unsupported content and incomplete analysis.
+A local Python command-line tool that compares two exports of the same workflow and reports added or removed process steps. It will recognise only the export structure verified during the first experiment.
 
-An offline report cannot confirm that a target system is reachable, correctly configured or safe for deployment.
+Example of the intended result, not actual output:
 
-Planned command (not implemented):
-
-```bash
-sbpa-lint scan project.mtar
+```text
+$ lint-it diff before.mtar after.mtar
++ Added step: Manager approval
+- Removed step: Manual review
 ```
 
-Later, if useful, compare the declared connections in two exported versions. Full workflow comparison and security analysis are not part of the first release.
+A successful comparison does not prove that the workflow behaves correctly or is safe to deploy. Changes outside the supported fields may not be detected.
+
+Start with step comparison. Connections, changed settings and Destination references can come later if users need them. No web server, AI, database, SAP connection or security scanner is planned for v0.1.
 
 ## Start here
 
-1. [Project validation](project-validation.md) — check that this is possible and useful.
-2. [Build roadmap](docs/roadmap.md) — learn and implement one step at a time.
-3. [Resources](docs/resources.md) — read only what the current task requires.
-4. [Design and engineering notes](info.md) — how the tool will work and record decisions.
+1. [Problem evidence and first experiment](project-validation.md)
+2. [Build roadmap](docs/roadmap.md)
+3. [Learning resources](docs/resources.md)
+4. [Design and engineering notes](info.md)
 
-This is an independent learning project. Use personal or authorised learning environments, synthetic data and permitted exports only. Do not commit credentials, client material or employer artifacts.
+This is an independent computer science learning project. Use personal or authorised learning environments, synthetic data and permitted exports. Do not commit credentials, employer or client material.

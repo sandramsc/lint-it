@@ -1,44 +1,38 @@
-# Reading list
+# Resources
 
-Read the resources for the current stage. There is no need to finish every course before starting an exercise.
+Read when you reach the relevant task. Do not complete every course before starting.
 
-## Stage 1 — Python and Git
+## 1. Learn SAP and inspect exports
 
-- [Python tutorial](https://docs.python.org/3/tutorial/) — functions, dictionaries, files, exceptions.
-- [Pro Git](https://git-scm.com/book/en/v2) — commits, branches and reviewing differences.
-- [Missing Semester](https://missing.csail.mit.edu/) — terminal and debugging basics.
+- [Developing with SAP Build Process Automation](https://learning.sap.com/courses/developing-with-sap-build-process-automation) — build a simple process.
+- [Importing and exporting projects](https://learning.sap.com/courses/developing-with-sap-build-process-automation/importing-and-exporting-sap-build-process-automation-projects_e1768046-fbfc-4808-a092-4ffb10abdb85) — perform the export experiment.
+- [SAP sample project folder](https://github.com/SAP-samples/process-automation-enablement/tree/main/Project) — documented sample; availability and contents not yet verified.
 
-## Stage 2 — SAP
+## 2. Learn Python by building
 
-- [Subscribe to SAP Build Process Automation](https://developers.sap.com/tutorials/spa-subscribe-booster.html) — check trial access and conditions.
-- [Developing with SAP Build Process Automation](https://learning.sap.com/courses/developing-with-sap-build-process-automation) — complete relevant process, Action and deployment lessons.
-- [Importing and exporting projects](https://learning.sap.com/courses/developing-with-sap-build-process-automation/importing-and-exporting-sap-build-process-automation-projects_e1768046-fbfc-4808-a092-4ffb10abdb85) — perform the feasibility experiment.
-- [Manage Destinations](https://help.sap.com/docs/build-service/build-service-guide/manage-destinations) — understand the existing configuration screens.
+- [Python tutorial](https://docs.python.org/3/tutorial/) — functions, dictionaries, sets, files and exceptions.
+- [Pro Git](https://git-scm.com/book/en/v2) — commits, branches and changes.
+- [zipfile](https://docs.python.org/3/library/zipfile.html), [json](https://docs.python.org/3/library/json.html), [ElementTree](https://docs.python.org/3/library/xml.etree.elementtree.html) — use only the readers needed for the observed format; do not assume JSON or XML.
+- [argparse](https://docs.python.org/3/library/argparse.html) and [pytest](https://docs.pytest.org/) — build the command and write tests.
 
-## Stages 3–6 — Implementation and security
+## 3. Learn from existing workflow tools
 
-- [zipfile](https://docs.python.org/3/library/zipfile.html), [json](https://docs.python.org/3/library/json.html), [argparse](https://docs.python.org/3/library/argparse.html) — read as needed when implementing.
-- [pytest](https://docs.pytest.org/) — write tests before adding features.
+- [bpmn-js-differ](https://github.com/bpmn-io/bpmn-js-differ) — comparison of BPMN diagrams, including layout versus model edits.
+- [flowdiff](https://github.com/akojif/flowdiff) — n8n workflow comparisons.
+- [Problem evidence](../project-validation.md) — developer reports and other competing approaches.
+
+These are references, not proof of an unmet market need. Understand their scope; do not copy source code without checking its licence.
+
+## 4. Security and release
+
+- [OWASP Input Validation](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html) and [Logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) — untrusted archives and safe output. Apply your TryHackMe security learning to controlled local tests.
 - [Python packaging tutorial](https://packaging.python.org/en/latest/tutorials/packaging-projects/) — make the tool installable.
-- [OWASP Input Validation](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html) and [Logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) — safe input and reporting. Apply related TryHackMe security lessons to local fixtures.
+- [GitHub Actions quickstart](https://docs.github.com/en/actions/get-started/quickstart) — automate offline tests.
 
-## Existing tools to review
+## Read later
 
-| Tool | What to learn |
-|---|---|
-| [OWASP ABAP Code Scanner](https://github.com/OWASP/abap-code-scanner) | SAP-specific offline analysis; its focus is ABAP source, not SBPA workflows. |
-| [bpmnlint](https://github.com/bpmn-io/bpmnlint) | Workflow checks on BPMN diagrams. |
-| [bpmn-js-differ](https://github.com/bpmn-io/bpmn-js-differ) | Separates layout changes from model changes. |
-| [flowdiff](https://github.com/akojif/flowdiff) | Readable version comparisons for n8n workflows. |
-| [Gitleaks](https://github.com/gitleaks/gitleaks) | Existing secret scanning; verify archive compatibility before using. |
-| [Microsoft Solution Checker](https://learn.microsoft.com/en-us/powerapps/maker/common-data-service/use-powerapps-checker) | Platform-specific checks and the limits of offline analysis. |
-
-No equivalent public SBPA-specific dependency inspector was identified in the initial search. That is not proof that none exists.
-
-## Read later — if moving toward workflow comparisons
-
-- [BPMNDiffViz (2014)](https://research.tue.nl/en/publications/bpmndiffviz-a-tool-for-bpmn-models-comparison/) — graph-based process comparisons already exist.
+- [BPMNDiffViz (2014)](https://research.tue.nl/en/publications/bpmndiffviz-a-tool-for-bpmn-models-comparison/) — existing academic work on comparing process models.
 - [Analyzing business process management capabilities of low-code development platforms](https://doi.org/10.1002/spe.3177) — BPMN as a reference for comparing platforms.
-- [What's Wrong With Low-Code Development Platforms?](https://doi.org/10.1109/TR.2023.3295009) — empirical study of bugs in four low-code platforms, not evidence about SAP specifically.
+- [What's Wrong With Low-Code Development Platforms?](https://doi.org/10.1109/TR.2023.3295009) — empirical study of bugs in low-code platforms, not proof of an SBPA-specific gap.
 
-These are background reading, not prerequisites for version 0.1.
+Read the academic work after the first experiment, when there is a concrete technical question to investigate.

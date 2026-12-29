@@ -1,50 +1,47 @@
-# Project validation
+# Is this worth building?
 
-## What is known?
+## Evidence
 
-| Observation | Evidence | What it means |
-|---|---|---|
-| SAP supports exporting business process projects as MTAR files and importing projects into another tenant. | [Export](https://help.sap.com/docs/build-process-automation/sap-build-process-automation/export-project), [Import](https://help.sap.com/docs/build-process-automation/sap-build-process-automation/importing-project) | Exports are a possible input. The internal format still needs inspection. |
-| Destination setup can cause difficulties. | [Missing destinations during deployment](https://community.sap.com/t5/technology-q-a/unable-to-see-destinations-for-bpa-deployment/qaq-p/13913933), [Destination error](https://community.sap.com/t5/technology-q-a/build-process-automation-destination-error-irpa-core-error-destinationerror/qaq-p/12766594) | Actual reported difficulties; an archive inspector might not prevent them. |
-| SAP supports assigning variables during deployment. | [Deploy a project](https://help.sap.com/docs/build-process-automation/sap-build-process-automation/deploy-project) | A variable name is not necessarily a target Destination name. |
-| SAP supports versions and release notes; Cloud Transport Management supports transport. | [Release a project](https://help.sap.com/docs/build-process-automation/sap-build-process-automation/releasing-project), [Transport guide](https://community.sap.com/t5/technology-blog-posts-by-members/transporting-content-in-sap-build-process-automation/ba-p/13556499) | Compare against the actual existing workflow before building a replacement. |
+| Source | What it shows |
+|---|---|
+| [n8n feature request, January 2025](https://community.n8n.io/t/viewing-which-nodes-have-changed-between-workflow-saves/70890) | A developer asked to see changed nodes and connections for review and troubleshooting. |
+| [n8n visual diff tool, March 2026](https://community.n8n.io/t/i-built-a-free-visual-diff-tool-for-n8n-workflows/283288) | A developer built a comparison tool for their team's reviews because generated metadata obscured actual changes. A solution already exists on this platform. |
+| [SAP Cloud Integration iFlow comparison](https://community.sap.com/t5/technology-blog-posts-by-sap/sap-cloud-integration-ci-cpi-automated-iflow-comparison-and-summarization/ba-p/14289057) | A developer describes a tool for reviewing changes in integration flows. This is SAP Integration Suite, not SBPA. |
+| [CPIOps](https://community.sap.com/t5/technology-blog-posts-by-members/cpiops-quality-checks-and-git-integration-for-all-your-iflows/bc-p/14454802) | Another existing approach to quality checks and Git-based review of integration flows. |
+| [Microsoft cloud flow version history](https://learn.microsoft.com/de-de/power-automate/drafts-versioning) | The documentation says direct version comparison is unavailable; users can open versions separately. This applies to solution-aware cloud flows, not desktop flows. |
+| [SBPA export documentation](https://help.sap.com/docs/build-process-automation/sap-build-process-automation/export-project) and [release documentation](https://help.sap.com/docs/build-process-automation/sap-build-process-automation/releasing-project) | SAP supports exporting projects and managing releases. Check what its existing tools already show before building a comparator. |
 
-SAP release notes dated 31 August 2026 describe direct Destination selection and runtime updates. [What's New](https://help.sap.com/whats-new/cf0cb2cb149647329b5d02aa96303f56?Component=SAP+Build+Process+Automation&locale=en-US). Check this in the learning environment rather than assuming every Action uses a variable.
+Research reviewed December 2026. The SAP Community integration articles were available as indexed excerpts, not fully inspected pages. The evidence supports a workflow review problem across platforms, not an unsolved SBPA-specific problem or a new research contribution.
 
-Unknown: the archive file structure, how frequently engineers need this report, whether native or third-party tools already meet the need, and whether a noisy archive diff is a problem for SBPA. No novel research gap is claimed. Some community reports were available only as indexed excerpts; their complete root causes were not verified.
+SBPA Destination setup is also a [reported issue](https://community.sap.com/t5/technology-q-a/unable-to-see-destinations-for-bpa-deployment/qaq-p/13913933), but the accepted solution involves live configuration. An offline comparison tool cannot diagnose the target environment.
 
-## First experiment: inspect real exports
+## First experiment — before writing the tool
 
-Use a personal SAP trial or another authorised learning environment. Check access and export permissions first.
+Use the [SAP sample project folder](https://github.com/SAP-samples/process-automation-enablement/tree/main/Project) referenced in [SAP's BPMN import tutorial](https://community.sap.com/t5/technology-blog-posts-by-sap/import-bpmn-and-generate-executable-process-with-sap-build-process/ba-p/14071936), or create a small approval process in an authorised learning environment. The sample is documented but has not yet been downloaded or inspected for this project.
 
-| Sample | Change | Look for |
-|---|---|---|
-| A | Form and approval only | Files and basic project structure |
-| B | Export A again | Changes caused only by exporting |
-| C | Add an API Action | Action representation |
-| D | Configure a Destination variable | Declaration and references |
-| E | Add a second variable | Multiple dependencies |
-| F | Direct Destination name, if supported | How it differs from a variable |
-| G | Change a target environment binding | Whether deployment values appear in exports |
+1. Export a small process as A. Record the observed file types and contents.
+2. Export the same process again as A2, without editing it if possible.
+3. Add one approval step and export as B. Then remove one step and export as C.
+4. Compare A vs A2, A vs B and B vs C using ordinary file comparison.
+5. Find the data that represents steps and their identity. Record whether unchanged steps retain stable identifiers and whether the added/removed steps can be identified reliably.
 
-Record each export version, file types, relevant locations, expected dependencies, actual observations and uncertainties. Redact sensitive values; do not share raw exports unless permitted. Synthetic archives can test the reader but cannot prove SAP compatibility.
+Do not assume the internal files are JSON, that IDs are disposable, or that different projects use the same structure. If exports are inaccessible, unreadable or cannot be compared reliably, pause before committing to SBPA.
 
-## Ask 3–5 developers
+## Test usefulness with people
 
-- How did you prepare your last deployment?
-- How did you identify required connections?
-- What went wrong, if anything, and how did you fix it?
-- What does SAP already show you? What is still manual?
-- Would an offline inventory help? Can you try it on an authorised demonstration project?
+Ask 3–5 automation developers, ideally including SBPA users:
 
-Record anonymised observations, not employer/client information.
+- How do you currently review changes between workflow versions?
+- Can you recall a change that was difficult to spot? What tools did you use?
+- What does the platform already show you?
 
-## Decide before investing months
+Once a prototype exists, give participants two permitted sample versions and ask them to identify step changes using their existing method and then the report (use different but comparable pairs and vary the order). Record correct and missed changes, incorrect findings and review time, plus what they would actually use. Avoid collecting confidential workflows.
 
-- [ ] At least two authentic exports contain reliably identifiable declarations.
-- [ ] A developer confirms a concrete review task that the report could improve.
-- [ ] Existing SAP tools have been checked for that task.
-- [ ] A small set of expected results can be verified manually.
-- [ ] A potential user agrees to test the prototype.
+## Decision
 
-If extraction is unreliable or the existing process is already sufficient, stop or revise the scope. Do not build more features to compensate for an unvalidated problem.
+- [ ] Real SBPA exports reveal identifiable process steps.
+- [ ] An unchanged re-export does not create false added/removed steps.
+- [ ] The controlled edit produces the expected report.
+- [ ] A potential SBPA user confirms a real review task and agrees to try it.
+
+If the technical experiment fails, consider a single publicly documented workflow format as an alternative, not a simultaneous second platform. If the task is already solved adequately by existing tools, reconsider the project. Do not claim demand or novelty until supported by evidence.
